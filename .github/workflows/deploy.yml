@@ -1,23 +1,25 @@
-name: Deploy to FTP
+name: Deploy to SFTP
 
 on:
   push:
     branches:
-      - main
+      - main   # deploy only on pushes to main
 
 jobs:
-  ftp-deploy:
+  deploy_job:
     runs-on: ubuntu-latest
-
+    name: Deploy via SFTP
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v3
 
-      - name: FTP Deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      - name: Deploy with Password
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
-          server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ secrets.FTP_SERVER }}
+          port: 22
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_PATH }}
-          protocol: ftp
+          local_path: './*'                   # everything in repo
+          remote_path: ${{ secrets.FTP_PATH }} # e.g. /var/www/clients/client296/web293
+          sftp_only: true

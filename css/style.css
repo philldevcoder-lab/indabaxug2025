@@ -94,7 +94,7 @@ h6 {
   color: #fff;
 }
 
-#homepage A {
+.homepage a {
   background: #ff7b00;
   border: 0;
   padding: 10px 40px;
@@ -104,7 +104,7 @@ h6 {
   cursor: pointer;
 }
 
-#homepage a:hover {
+.homepage a:hover {
   background: #6d3500;
 }
 

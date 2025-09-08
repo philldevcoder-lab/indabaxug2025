@@ -94,6 +94,20 @@ h6 {
   color: #fff;
 }
 
+#homepage A {
+  background: #ff7b00;
+  border: 0;
+  padding: 10px 40px;
+  color: #fff;
+  transition: 0.4s;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+#homepage a:hover {
+  background: #6d3500;
+}
+
 /* Sections Header
 --------------------------------*/
 
@@ -148,6 +162,7 @@ h6 {
   right: 0;
   transition: all 0.5s;
   z-index: 997;
+  background: black;
 }
 
 #header.header-scrolled,
@@ -1578,6 +1593,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 @media (max-width: 1199px) {
   #header .container {
     max-width: 100%;
+    background: black;
   }
 
   .nav-menu a {

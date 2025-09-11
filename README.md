@@ -1,8 +1,13 @@
 # Indaba𝕏 Uganda 2025
 
 🌍 The 6th Annual **Deep Learning Indaba𝕏 Uganda Conference**  
+<<<<<<< Updated upstream
 📍 Silver Springs Hotel, Bugoloobi — Kampala, Uganda  
 📅 Monday to Wednesday, **27th - 31st October 2025**  
+=======
+📍   
+📅 **  
+>>>>>>> Stashed changes
 
 ---
 

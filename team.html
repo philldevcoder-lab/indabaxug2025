@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndabaX Uganda 2025 Organizing Committee</title>
+
+  <!-- Font Awesome for social icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts: Playfair Display for headings, Raleway for body text -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- CSS Variables for Easy Customization (Based on your Colour Palette) --- */
+    :root {
+      --brunswick-green: #044347;
+      --sinopia: #CC4B24;
+      --papaya-whip: #FFF1DA;
+      --oxford-blue: #102542;
+      --xanthous: #F2BE49;
+
+      /* Semantic Mappings */
+      --primary-accent-color: var(--sinopia); /* For interactive elements, hover states, active indicators */
+      --main-background-color: var(--papaya-whip); /* Overall page background */
+      --card-background-color: var(--papaya-whip); /* Background for content cards */
+      --header-background-color: var(--brunswick-green); /* Dark background for committee titles */
+      
+      --text-heading: var(--brunswick-green); /* Main headings and important text */
+      --text-strong: var(--oxford-blue); /* Bolder text, names in lists */
+      --text-general: var(--oxford-blue); /* General body text, roles */
+      --text-subtle: #64748b; /* A neutral gray for very light text (since no direct light text color in palette) */
+
+      --border-light: rgba(16, 37, 66, 0.15); /* Subtle border derived from Oxford Blue */
+      --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* --- Base Styles --- */
+    body {
+      font-family: 'Raleway', sans-serif; /* Default body font */
+      background: var(--main-background-color);
+      margin: 0;
+      padding: 20px;
+      color: var(--text-general);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: -0.02em;
+    }
+
+    /* --- Search Box --- */
+    .search-box-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      padding: 0 15px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 600px;
+      padding: 14px 20px;
+      border: 1px solid var(--border-light);
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s ease;
+      -webkit-appearance: none;
+      color: var(--text-general); /* Search box text color */
+      background-color: var(--card-background-color);
+    }
+
+    .search-box::placeholder {
+        color: var(--text-subtle);
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary-accent-color);
+      box-shadow: 0 0 0 4px rgba(204, 75, 36, 0.2); /* Sinopia with opacity */
+    }
+
+    /* --- Committees Grid --- */
+    .committees-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* --- Individual Committee Card --- */
+    .committee-card {
+      background: var(--card-background-color);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .committee-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .committee-title-header {
+      background: var(--header-background-color);
+      color: #fff; /* White text on dark header */
+      padding: 18px 25px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    /* --- Chair Member Card (Prominent) --- */
+    .chair-member-card {
+      background: #fcfefe; /* Slightly whiter than Papaya Whip for subtle contrast */
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: inset 0 -3px 8px rgba(0,0,0,0.03);
+    }
+
+    .chair-member-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-accent-color); /* Sinopia border */
+      margin-bottom: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .chair-member-card img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .chair-member-card .member-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 5px;
+    }
+
+    .chair-member-card .member-role {
+      font-size: 1rem;
+      color: var(--text-general);
+      margin-bottom: 15px;
+    }
+
+    .chair-member-card .socials a {
+      margin: 0 10px;
+      color: var(--text-strong);
+      font-size: 1.3rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .chair-member-card .socials a:hover {
+      color: var(--primary-accent-color);
+      transform: translateY(-3px) scale(1.1);
+    }
+
+    /* --- Members Toggle Button --- */
+    .members-toggle {
+      background: var(--main-background-color);
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-strong);
+      border-top: 1px solid var(--border-light);
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .members-toggle:hover {
+      background: #e9edf1; /* Slightly darker than main-background-color on hover */
+    }
+
+    .members-toggle .toggle-icon {
+      transition: transform 0.2s ease;
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+
+    /* --- Collapsible Members List --- */
+    .members-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      border-top: 1px solid var(--border-light);
+      background: var(--card-background-color);
+      flex-grow: 1;
+    }
+
+    .members-list.open {
+      max-height: 1000px; /* Arbitrary large value to allow content to show */
+      transition: max-height 0.5s ease-in;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 25px;
+      border-bottom: 1px solid rgba(16, 37, 66, 0.05); /* Very light border from Oxford Blue */
+      transition: background 0.2s ease;
+    }
+
+    .member-item:last-child {
+      border-bottom: none;
+    }
+
+    .member-item:hover {
+      background: rgba(255, 241, 218, 0.7); /* Papaya Whip with slight opacity */
+    }
+
+    .member-item img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-light);
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .member-item img:hover {
+      transform: scale(1.1);
+    }
+
+    .member-details {
+      flex-grow: 1;
+    }
+
+    .member-details .name {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-strong);
+    }
+
+    .member-details .role {
+      font-size: 0.9rem;
+      color: var(--text-general);
+    }
+
+    .member-item .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .member-item .socials a {
+      color: var(--text-subtle);
+      font-size: 1.1rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .member-item .socials a:hover {
+      color: var(--primary-accent-color);
+      transform: scale(1.1);
+    }
+
+    /* --- Image Modal Styles --- */
+    .modal {
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    .modal-content {
+      position: relative;
+      max-width: 80%;
+      max-height: 90%;
+      background: var(--card-background-color);
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    .modal.show .modal-content {
+        transform: scale(1);
+    }
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .close-btn {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      background: var(--card-background-color);
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--text-heading);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.2s, transform 0.2s, color 0.2s;
+    }
+    .close-btn:hover {
+      background: var(--primary-accent-color);
+      color: #fff;
+      transform: rotate(90deg);
+    }
+
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+      }
+      .search-box {
+        font-size: 1rem;
+        padding: 12px 18px;
+      }
+      .committees-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .committee-title-header {
+        font-size: 1.4rem;
+        padding: 15px 20px;
+      }
+      .chair-member-card {
+        padding: 20px;
+      }
+      .chair-member-card img {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 12px;
+      }
+      .chair-member-card .member-name {
+        font-size: 1.4rem;
+      }
+      .chair-member-card .member-role {
+        font-size: 0.95rem;
+      }
+      .members-toggle {
+        font-size: 1rem;
+        padding: 12px 20px;
+      }
+      .member-item {
+        padding: 12px 20px;
+        gap: 12px;
+      }
+      .member-item img {
+        width: 45px;
+        height: 45px;
+      }
+      .member-details .name {
+        font-size: 1rem;
+      }
+      .member-details .role {
+        font-size: 0.8rem;
+      }
+      .member-item .socials a {
+        font-size: 1rem;
+      }
+      .modal-content {
+        max-width: 95%;
+        padding: 10px;
+      }
+      .close-btn {
+        top: -10px;
+        right: -10px;
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>IndabaX Uganda 2025 Organizing Committee</h1>
+
+  <div class="search-box-container">
+    <input type="text" id="search" class="search-box" placeholder="Search team members by name, role, or committee...">
+  </div>
+
+  <div class="committees-grid" id="committeesContainer">
+    <!-- Committee cards will be dynamically inserted here by JavaScript -->
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imgModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <img id="modalImg" src="" alt="Full View">
+    </div>
+  </div>
+
+  <script>
+    // --- Team Data Structure ---
+    // All team member details, including placeholder images and social links
+    const teamData = [
+      {
+        committeeName: "Team Leads",
+        chair: { 
+          name: "Bruno Sekiwere", 
+          email: "brunocruise2004@gmail.com", 
+          role: "Team Lead", 
+          img: "./assets/images/placeholder1223671392-612x612.jpg", 
+          linkedin: "https://www.linkedin.com/in/bruno-sekiwere", // Placeholder link
+          twitter: "https://x.com/bruno_sekiwere" // Placeholder link
+        },
+        members: [
+          { name: "Claire Babirye", email: "clarybits68@gmail.com", role: "Team Lead", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "General Chairs",
+        chair: { name: "Dorothy Ainomugisha", email: "dainomugisha48@gmail.com", role: "General Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Eugine Swinnerstone", email: "eugine.swinnerstone@gmail.com", role: "General Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "Program Committee",
+        chair: { name: "Irene Nandutu", email: "irenenanduttu@gmail.com", role: "Program Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Phyllis Nabangi", email: "nabangiphyllis7@gmail.com", role: "Dep. Program Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Alvin Nahabwe", email: "alvin.n256@gmail.com", role: "Program Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Bruhan Kyomuhendo", email: "bruhankyomuhendo80@gmail.com", role: "Program Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Sumaiya Nalukwago", email: "nksumaiya586@gmail.com", role: "Program Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "John Elomunait", email: "johnelomunait@gmail.com", role: "Program Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Godwin Ofwono", email: "godwin.ofwono@student.utamu.ac.ug", role: "Program Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Jovia Nakazibwe", email: "jovianakazibwe800@gmail.com", role: "Program Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "Welfare & Management",
+        chair: { name: "Denise Nsubuga", email: "nsubugadenise@gmail.com", role: "Welfare & Management Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Ngabirano Lindon", email: "ngabiranolindon@gmail.com", role: "Welfare & Management Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Mwesigwa Simon Peter", email: "mspgodwin@gmail.com", role: "Welfare & Management Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Niwahereza Whitney", email: "whitneyniwahereza39@gmail.com", role: "Welfare & Management Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Jovia Nakazibwe", email: "jovianakazibwe800@gmail.com", role: "Welfare & Management Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "Communications & Publicity",
+        chair: { name: "Phillip Sempebwa", email: "phillipphilcourts540@gmail.com", role: "Communications & Publicity Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Desire Regina Nakabuuka", email: "nakabuukareginadesire@gmail.com", role: "Dep. Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Barbra Apili", email: "apilli.barbra@gmail.com", role: "Communications & Publicity Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Richard Masanje", email: "musanjerichard70@gmail.com", role: "Communications & Publicity Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Nelly Iwuh", email: "nellyma360@gmail.com", role: "Communications & Publicity Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Putshu Lunghe Samuel", email: "samuellunghe@gmail.com", role: "Communications & Publicity Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "Application & Selections",
+        chair: { name: "Dorothy Kabarozi", email: "kizdorothy@gmail.com", role: "Application & Selections Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Patience Atukunda", email: "patukunda2@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Timothy Kivumbi", email: "timokivumbi@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Gabriel Otieno", email: "gabrielomondi804@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Irimaso Alfred", email: "alfredirimaso2020@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Jjemba Emmanuel", email: "Kalibobojoshua@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Benjamin Rukundo", email: "rukundob32@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "William Ofosu Parwar", email: "williamofosu677@gmail.com", role: "Application & Selections Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "Sponsorship",
+        chair: { name: "Alvin Nahabwe", email: "alvin.n256@gmail.com", role: "Sponsorship Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Daniel Israel", email: "isradanny1@gmail.com", role: "Sponsorship Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Kalanzi Charles", email: "karaloscharlz@gmail.com", role: "Sponsorship Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Iyundhu Kennedy", email: "kennedyiyundhu@gmail.com", role: "Sponsorship Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Karuhura Elijah", email: "karuhuraelijah@gmail.com", role: "Sponsorship Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "Community Engagement",
+        chair: { name: "Eric Jagwara", email: "ericjagwara@gmail.com", role: "Community Engagement Chair", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Irene Akitwi Pheobe", email: "irenephoebeakitwi@gmail.com", role: "Community Engagement Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Felistus Mukhwana", email: "felybonareri506@gmail.com", role: "Community Engagement Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Mugoya Hillarious", email: "mugoyahillarious@gmail.com", role: "Community Engagement Committee Member", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      },
+      {
+        committeeName: "AI Clubs",
+        chair: { name: "Grace Kwagalakwe", email: "kwagalakwegrace10@gmail.com", role: "AI Clubs Committee Lead (Lira University)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+        members: [
+          { name: "Ian Raymond", email: "", role: "AI Clubs Committee Member (UCU University)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Phillip", email: "", role: "AI Clubs Committee Member (IndabaX UG AI Lab Fellow)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Irene", email: "", role: "AI Clubs Committee Member (IndabaX UG AI Lab Fellow)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Esther", email: "", role: "AI Clubs Committee Member (IndabaX UG AI Lab Fellow)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Jovia", email: "", role: "AI Clubs Committee Member (IndabaX UG AI Lab Fellow)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Regina", email: "", role: "AI Clubs Committee Member (IndabaX UG AI Lab Fellow)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" },
+          { name: "Allen", email: "", role: "AI Clubs Committee Member (IndabaX UG AI Lab Fellow)", img: "./assets/images/placeholder1223671392-612x612.jpg", linkedin: "#", twitter: "#" }
+        ]
+      }
+    ];
+
+    const committeesContainer = document.getElementById('committeesContainer');
+    const searchInput = document.getElementById('search');
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.querySelector(".close-btn");
+
+    // --- Helper function to create member HTML ---
+    function createMemberHtml(member, committeeName, isChair = false) {
+      const socialLinks = `
+        <div class="socials">
+          ${member.email ? `<a href="mailto:${member.email}" title="Email ${member.name}"><i class="fa-solid fa-envelope"></i></a>` : ''}
+          ${member.linkedin && member.linkedin !== '#' ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" title="LinkedIn ${member.name}"><i class="fa-brands fa-linkedin"></i></a>` : ''}
+          ${member.twitter && member.twitter !== '#' ? `<a href="${member.twitter}" target="_blank" rel="noopener noreferrer" title="Twitter ${member.name}"><i class="fa-brands fa-x-twitter"></i></a>` : ''}
+        </div>
+      `;
+
+      // Combine search terms for the member
+      const memberSearchTerms = `${member.name.toLowerCase()} ${member.role.toLowerCase()} ${committeeName.toLowerCase()} ${member.email ? member.email.toLowerCase() : ''}`;
+
+      if (isChair) {
+        return `
+          <div class="chair-member-card" 
+               data-search-terms="${memberSearchTerms}">
+            <img src="${member.img}" alt="${member.name}" data-fullsrc="${member.img}">
+            <div class="member-name">${member.name}</div>
+            <div class="member-role">${member.role}</div>
+            ${socialLinks}
+          </div>
+        `;
+      } else {
+        return `
+          <div class="member-item" 
+               data-search-terms="${memberSearchTerms}">
+            <img src="${member.img}" alt="${member.name}" data-fullsrc="${member.img}">
+            <div class="member-details">
+              <div class="name">${member.name}</div>
+              <div class="role">${member.role}</div>
+            </div>
+            ${socialLinks}
+          </div>
+        `;
+      }
+    }
+
+    // --- Render all committees and members ---
+    function renderTeam() {
+      committeesContainer.innerHTML = ''; // Clear existing content
+      teamData.forEach(committee => {
+        const committeeId = committee.committeeName.replace(/\s+/g, '-').toLowerCase() + '-committee';
+
+        const committeeCard = document.createElement('div');
+        committeeCard.className = 'committee-card';
+        committeeCard.id = committeeId;
+        committeeCard.setAttribute('data-committee-name', committee.committeeName.toLowerCase());
+
+        // Committee Title Header
+        committeeCard.innerHTML += `<h2 class="committee-title-header">${committee.committeeName}</h2>`;
+
+        // Chair's prominent card
+        committeeCard.innerHTML += createMemberHtml(committee.chair, committee.committeeName, true);
+
+        // Toggle for other members
+        const hasOtherMembers = committee.members && committee.members.length > 0;
+        if (hasOtherMembers) {
+          committeeCard.innerHTML += `
+            <div class="members-toggle" data-target="#${committeeId}-members-list">
+              <span>View Committee Members</span>
+              <span class="toggle-icon">+</span>
+            </div>
+          `;
+        }
+        
+        // Collapsible list for other members
+        const membersListDiv = document.createElement('div');
+        membersListDiv.className = 'members-list';
+        membersListDiv.id = `${committeeId}-members-list`;
+
+        if (hasOtherMembers) {
+          committee.members.forEach(member => {
+            membersListDiv.innerHTML += createMemberHtml(member, committee.committeeName);
+          });
+        }
+        committeeCard.appendChild(membersListDiv);
+        committeesContainer.appendChild(committeeCard);
+      });
+
+      // Attach event listeners after rendering
+      attachEventListeners();
+    }
+
+    // --- Attach all dynamic event listeners ---
+    function attachEventListeners() {
+      // Toggle functionality for member lists
+      document.querySelectorAll('.members-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const targetId = toggle.getAttribute('data-target');
+          const membersList = document.querySelector(targetId);
+          const toggleIcon = toggle.querySelector('.toggle-icon');
+
+          if (membersList.classList.contains('open')) {
+            membersList.classList.remove('open');
+            membersList.style.maxHeight = '0';
+            toggleIcon.textContent = '+';
+          } else {
+            membersList.classList.add('open');
+            // Set max-height to scrollHeight to allow smooth transition
+            membersList.style.maxHeight = membersList.scrollHeight + "px";
+            toggleIcon.textContent = '-';
+          }
+        });
+      });
+
+      // Image modal functionality
+      document.querySelectorAll('.committee-card img').forEach(img => {
+        img.addEventListener('click', (e) => {
+          e.stopPropagation(); // Prevent toggling the committee if image is clicked
+          modal.classList.add('show');
+          modalImg.src = img.getAttribute('data-fullsrc') || img.src;
+        });
+      });
+    }
+
+    // --- Elastic Search Functionality ---
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase().trim();
+
+      document.querySelectorAll('.committee-card').forEach(committeeCard => {
+        const committeeName = committeeCard.getAttribute('data-committee-name');
+        const allMemberItems = committeeCard.querySelectorAll('.chair-member-card, .member-item');
+        let committeeHasVisibleMatch = false; // Tracks if any member in THIS committee matches
+
+        const membersList = committeeCard.querySelector('.members-list');
+        const toggleIcon = committeeCard.querySelector('.members-toggle .toggle-icon');
+
+        allMemberItems.forEach(memberItem => {
+          const memberSearchTerms = memberItem.getAttribute('data-search-terms');
+          if (memberSearchTerms.includes(searchTerm)) {
+            memberItem.style.display = ''; // Show member
+            committeeHasVisibleMatch = true;
+          } else {
+            memberItem.style.display = 'none'; // Hide member
+          }
+        });
+
+        // Determine if the committee itself should be visible
+        // It's visible if its name matches, OR if any of its members match
+        const committeeNameMatches = committeeName.includes(searchTerm);
+        if (committeeHasVisibleMatch || committeeNameMatches) {
+          committeeCard.style.display = 'flex'; // Show entire committee card
+
+          // If there's a search term, automatically expand the members list
+          if (searchTerm !== "") {
+            if (membersList) {
+                membersList.classList.add('open');
+                // Ensure max-height is correctly set to reveal content
+                membersList.style.maxHeight = membersList.scrollHeight + "px";
+            }
+            if (toggleIcon) toggleIcon.textContent = '-';
+          } else {
+            // If search is cleared, ensure it collapses (default state)
+            if (membersList) {
+                membersList.classList.remove('open');
+                membersList.style.maxHeight = '0';
+            }
+            if (toggleIcon) toggleIcon.textContent = '+';
+          }
+        } else {
+          committeeCard.style.display = 'none'; // Hide entire committee card
+        }
+      });
+    });
+
+    // --- Modal close functionality ---
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove('show');
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+      }
+    });
+
+    // Initial render when the page loads
+    document.addEventListener('DOMContentLoaded', renderTeam);
+  </script>
+</body>
+
+</html>

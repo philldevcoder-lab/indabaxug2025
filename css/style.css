@@ -11,14 +11,14 @@ body {
 }
 
 a {
-  color: #ff7b00;
+  color: #044a47;
   transition: 0.5s;
 }
 
 a:hover,
 a:active,
 a:focus {
-  color: #f8234a;
+  color: #CC4B24;
   outline: none;
   text-decoration: none;
 }
@@ -38,7 +38,7 @@ h6 {
   font-weight: 400;
   margin: 0 0 20px 0;
   padding: 0;
-  color: #0e1b4d;
+  color: #102542;
 }
 
 .main-page {
@@ -67,7 +67,7 @@ h6 {
 .back-to-top {
   position: fixed;
   display: none;
-  background: #ff7b00;
+  background: #044a47;
   color: #fff;
   width: 40px;
   height: 40px;
@@ -84,18 +84,18 @@ h6 {
 }
 
 .back-to-top:focus {
-  background: #6d3500;
+  background: #CC4B24;
   color: #fff;
   outline: none;
 }
 
 .back-to-top:hover {
-  background: #6d3500;
+  background: #CC4B24;
   color: #fff;
 }
 
 .homepage a {
-  background: #ff7b00;
+  background: #044a47;
   border: 0;
   padding: 10px 40px;
   color: #fff;
@@ -105,7 +105,7 @@ h6 {
 }
 
 .homepage a:hover {
-  background: #6d3500;
+  background: #CC4B24;
 }
 
 /* Sections Header
@@ -123,7 +123,7 @@ h6 {
   display: block;
   width: 60px;
   height: 5px;
-  background: #ff7b00;
+  background: #044a47;
   bottom: 0;
   left: calc(50% - 25px);
 }
@@ -185,7 +185,7 @@ h6 {
 }
 
 #header #logo h1 span {
-  color: #ff7b00;
+  color: #F2BE49;
 }
 
 #header #logo h1 a,
@@ -298,7 +298,7 @@ h6 {
   height: 2px;
   bottom: 0;
   left: 0;
-  background-color: #ff7b00;
+  background-color: #044a47;
   visibility: hidden;
   transition: all 0.3s ease-in-out 0s;
 }
@@ -312,10 +312,10 @@ h6 {
 
 .nav-menu li.buy-tickets a {
   color: #fff;
-  background: #ff7b00;
+  background: #ff8800;
   padding: 7px 22px;
   border-radius: 50px;
-  border: 2px solid #ff7b00;
+  border: 2px solid #ff8800;
   transition: all ease-in-out 0.3s;
   font-weight: 500;
   margin-left: 8px;
@@ -356,7 +356,7 @@ h6 {
 }
 
 .nav-menu ul li:hover > a {
-  background: #ff7b00;
+  background: #044a47;
   color: #fff;
 }
 
@@ -423,7 +423,7 @@ h6 {
 }
 
 #mobile-nav ul li a:hover {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #mobile-nav ul li li {
@@ -440,11 +440,11 @@ h6 {
 }
 
 #mobile-nav ul .menu-has-children i.fa-chevron-up {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #mobile-nav ul .menu-item-active {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #mobile-body-overly {
@@ -527,7 +527,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #intro h1 span {
-  color: #ff7b00;
+  color: #ff8800;
 }
 
 #intro p {
@@ -539,7 +539,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 #intro .play-btn {
   width: 94px;
   height: 94px;
-  background: radial-gradient(#ff7b00 50%, rgba(101, 111, 150, 0.15) 52%);
+  background: radial-gradient(#044a47 50%, rgba(101, 111, 150, 0.15) 52%);
   border-radius: 50%;
   display: block;
   position: relative;
@@ -586,7 +586,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #intro .play-btn:hover::after {
-  border-left: 15px solid #ff7b00;
+  border-left: 15px solid #044a47;
   -webkit-transform: scale(20);
   transform: scale(20);
 }
@@ -624,11 +624,11 @@ body.mobile-nav-active #mobile-nav-toggle {
   color: #fff;
   -webkit-animation-delay: 0.8s;
   animation-delay: 0.8s;
-  border: 2px solid #ff7b00;
+  border: 2px solid #044a47;
 }
 
 #intro .about-btn:hover {
-  background: #ff7b00;
+  background: #044a47;
   color: #fff;
 }
 
@@ -752,7 +752,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #speakers .speaker .details a:hover {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #speakers .speaker:hover .details {
@@ -787,7 +787,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #speakers-details .details .social a:hover {
-  background: #ff7b00;
+  background: #044a47;
   color: #fff;
 }
 
@@ -832,7 +832,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #schedule .nav-tabs a.active {
-  background-color: #ff7b00;
+  background-color: #044a47;
   color: #fff;
 }
 
@@ -1005,7 +1005,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #hotels a:hover {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #hotels .stars {
@@ -1055,7 +1055,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #gallery .owl-dot.active {
-  background-color: #ff7b00;
+  background-color: #044a47;
 }
 
 #gallery .gallery-carousel .owl-stage-outer {
@@ -1063,7 +1063,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #gallery .gallery-carousel .center {
-  border: 6px solid #ff7b00;
+  border: 6px solid #044a47;
   margin: -10px;
   box-sizing: content-box;
   padding: 4px;
@@ -1152,7 +1152,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #faq #faq-list a.collapse {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #faq #faq-list a.collapsed {
@@ -1205,7 +1205,7 @@ body.mobile-nav-active #mobile-nav-toggle {
   border: 0;
   padding: 9px 25px;
   cursor: pointer;
-  background: #ff7b00;
+  background: #044a47;
   color: #fff;
   transition: all 0.3s ease;
   outline: none;
@@ -1214,7 +1214,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #subscribe button:hover {
-  background: #6d3500;
+  background: #CC4B24;
 }
 
 /*--------------------------------------------------------------
@@ -1265,13 +1265,13 @@ body.mobile-nav-active #mobile-nav-toggle {
   border-radius: 50px;
   padding: 10px 40px;
   transition: all 0.2s;
-  background-color: #ff7b00;
+  background-color: #044a47;
   border: 0;
   color: #fff;
 }
 
 #buy-tickets .card .btn:hover {
-  background-color: #6d3500;
+  background-color: #CC4B24;
 }
 
 #buy-tickets #buy-ticket-modal input,
@@ -1284,13 +1284,13 @@ body.mobile-nav-active #mobile-nav-toggle {
   border-radius: 50px;
   padding: 10px 40px;
   transition: all 0.2s;
-  background-color: #ff7b00;
+  background-color: #044a47;
   border: 0;
   color: #fff;
 }
 
 #buy-tickets #buy-ticket-modal .btn:hover {
-  background-color: #6d3500;
+  background-color: #CC4B24;
 }
 
 /*--------------------------------------------------------------
@@ -1310,7 +1310,7 @@ body.mobile-nav-active #mobile-nav-toggle {
   font-size: 48px;
   display: inline-block;
   margin-bottom: 10px;
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #contact .contact-info address,
@@ -1332,7 +1332,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #contact .contact-info a:hover {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #contact .contact-address,
@@ -1342,8 +1342,8 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #contact .form #sendmessage {
-  color: #ff7b00;
-  border: 1px solid #ff7b00;
+  color: #044a47;
+  border: 1px solid #044a47;
   display: none;
   text-align: center;
   padding: 15px;
@@ -1384,7 +1384,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #contact .form button[type="submit"] {
-  background: #ff7b00;
+  background: #044a47;
   border: 0;
   padding: 10px 40px;
   color: #fff;
@@ -1394,7 +1394,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #contact .form button[type="submit"]:hover {
-  background: #6d3500;
+  background: #CC4B24;
 }
 
 /*--------------------------------------------------------------
@@ -1456,7 +1456,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #footer .footer-top .social-links a:hover {
-  background: #ff7b00;
+  background: #044a47;
   color: #fff;
 }
 
@@ -1467,7 +1467,7 @@ body.mobile-nav-active #mobile-nav-toggle {
   text-transform: uppercase;
   position: relative;
   padding-bottom: 12px;
-  border-bottom: 2px solid #ff7b00;
+  border-bottom: 2px solid #044a47;
 }
 
 #footer .footer-top .footer-links {
@@ -1482,7 +1482,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 
 #footer .footer-top .footer-links ul i {
   padding-right: 5px;
-  color: #ff7b00;
+  color: #044a47;
   font-size: 18px;
 }
 
@@ -1500,7 +1500,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #footer .footer-top .footer-links ul a:hover {
-  color: #ff7b00;
+  color: #044a47;
 }
 
 #footer .footer-top .footer-contact {
@@ -1522,7 +1522,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #footer .footer-top .footer-newsletter input[type="submit"] {
-  background: #ff7b00;
+  background: #044a47;
   border: 0;
   width: 35%;
   padding: 6px 0;
@@ -1533,7 +1533,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 #footer .footer-top .footer-newsletter input[type="submit"]:hover {
-  background: #6d3500;
+  background: #CC4B24;
 }
 
 #footer .copyright {
